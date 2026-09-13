@@ -49,7 +49,10 @@ def sanitize_directory(
         for char in chars_to_replace:
             new_name = new_name.replace(char, replace_with)
 
-        new_full_path = original_full_path.with_name(new_name)
+        if new_name:
+            new_full_path = original_full_path.with_name(new_name)
+        else:
+            continue
 
         # rename if changed
         if original_name != new_name:
